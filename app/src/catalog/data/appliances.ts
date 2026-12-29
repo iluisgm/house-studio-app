@@ -1,0 +1,21 @@
+import type { CatalogItem } from '../../core/types'
+
+/** Catálogo: categoría "appliances". Medidas en cm (ancho x fondo x alto). */
+export const appliances: CatalogItem[] = [
+  { id: 'appliances_fridge_mini', name: 'Mininevera 50 cm', category: 'appliances', kind: 'fridge', width: 50, depth: 55, height: 85, color: '#f4f4f2', mount: 'floor', approx: true, tags: ['nevera', 'minibar', 'refrigerador'], params: { doors: 1 } },
+  { id: 'appliances_fridge_60', name: 'Nevera 60 cm', category: 'appliances', kind: 'fridge', width: 60, depth: 65, height: 170, color: '#b9bec5', mount: 'floor', approx: true, tags: ['nevera', 'refrigerador', 'cocina'], params: { doors: 2 } },
+  { id: 'appliances_fridge_70', name: 'Nevera 70 cm', category: 'appliances', kind: 'fridge', width: 70, depth: 70, height: 175, color: '#b9bec5', mount: 'floor', approx: true, tags: ['nevera', 'refrigerador', 'cocina'], params: { doors: 2 } },
+  { id: 'appliances_fridge_side', name: 'Nevera lado a lado 90 cm', category: 'appliances', kind: 'fridge', width: 90, depth: 70, height: 180, color: '#1e1e22', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['nevera', 'side by side', 'refrigerador'], params: { style: 'side', doors: 2 } },
+  { id: 'appliances_stove_50', name: 'Estufa 50 cm 4 hornillas', category: 'appliances', kind: 'stove', width: 50, depth: 60, height: 85, color: '#1e1e22', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['estufa', 'cocina', 'cocina a gas'], params: { burners: 4 } },
+  { id: 'appliances_stove_60', name: 'Estufa 60 cm 4 hornillas', category: 'appliances', kind: 'stove', width: 60, depth: 60, height: 90, color: '#b9bec5', accent: '#1e1e22', mount: 'floor', approx: true, tags: ['estufa', 'cocina', 'cocina a gas'], params: { burners: 4 } },
+  { id: 'appliances_microwave', name: 'Microondas 48 cm', category: 'appliances', kind: 'microwave', width: 48, depth: 36, height: 28, color: '#1e1e22', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['microondas', 'cocina', 'horno'] },
+  { id: 'appliances_washer', name: 'Lavadora 60 cm', category: 'appliances', kind: 'washer', width: 60, depth: 60, height: 85, color: '#f4f4f2', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['lavadora', 'ropa', 'lavandería'] },
+  { id: 'appliances_washer_slim', name: 'Lavadora compacta 60x45 cm', category: 'appliances', kind: 'washer', width: 60, depth: 45, height: 85, color: '#f4f4f2', mount: 'floor', approx: true, tags: ['lavadora', 'compacta', 'lavandería'] },
+  { id: 'appliances_dryer', name: 'Secadora 60 cm', category: 'appliances', kind: 'washer', width: 60, depth: 60, height: 85, color: '#f4f4f2', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['secadora', 'ropa', 'lavandería'] },
+  { id: 'appliances_ac_split', name: 'Aire acondicionado split 90 cm', category: 'appliances', kind: 'airConditioner', width: 90, depth: 25, height: 30, color: '#f4f4f2', mount: 'wall', elevation: 200, approx: true, tags: ['aire acondicionado', 'split', 'climatización'] },
+  { id: 'appliances_ac_small', name: 'Aire acondicionado split 75 cm', category: 'appliances', kind: 'airConditioner', width: 75, depth: 22, height: 28, color: '#f4f4f2', mount: 'wall', elevation: 200, approx: true, tags: ['aire acondicionado', 'split', 'climatización'] },
+  { id: 'appliances_fan_floor', name: 'Ventilador de pie', category: 'appliances', kind: 'fan', width: 40, depth: 40, height: 120, color: '#1e1e22', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['ventilador', 'pie', 'aire'] },
+  { id: 'appliances_fan_ceiling', name: 'Ventilador de techo 132 cm', category: 'appliances', kind: 'fan', width: 132, depth: 132, height: 40, color: '#f4f4f2', accent: '#8a8f98', mount: 'ceiling', approx: true, tags: ['ventilador', 'techo', 'aire'] },
+  { id: 'appliances_water_dispenser', name: 'Dispensador de agua', category: 'appliances', kind: 'waterDispenser', width: 30, depth: 35, height: 100, color: '#b9bec5', accent: '#f4f4f2', mount: 'floor', approx: true, tags: ['dispensador', 'agua', 'cocina'] },
+  { id: 'appliances_air_fryer', name: 'Freidora de aire', category: 'appliances', kind: 'box', width: 30, depth: 30, height: 33, color: '#1e1e22', accent: '#b9bec5', mount: 'floor', approx: true, tags: ['freidora', 'aire', 'cocina'], params: { style: 'airfryer' } },
+]

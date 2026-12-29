@@ -1,0 +1,370 @@
+/* Editor de planos 2D — prefijo .p2d- */
+.p2d-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  font-family: var(--font);
+  touch-action: none;
+}
+.p2d-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  outline: none;
+}
+.p2d-svg text {
+  pointer-events: none;
+  font-family: var(--font);
+  user-select: none;
+}
+
+/* rejilla */
+.p2d-grid-minor {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.55;
+  fill: none;
+}
+.p2d-grid-major {
+  stroke: var(--line);
+  stroke-width: 1;
+  fill: none;
+}
+.p2d-grid-major {
+  stroke: color-mix(in srgb, var(--ink-3) 38%, var(--surface));
+}
+
+/* habitaciones */
+.p2d-room {
+  stroke: none;
+}
+.p2d-room-0 { fill: color-mix(in srgb, var(--primary) 11%, var(--surface)); }
+.p2d-room-1 { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.p2d-room-2 { fill: color-mix(in srgb, var(--sun) 20%, var(--surface)); }
+.p2d-room-3 { fill: color-mix(in srgb, var(--danger) 11%, var(--surface)); }
+.p2d-room-4 { fill: color-mix(in srgb, var(--primary) 8%, var(--accent) 9%); }
+.p2d-room-5 { fill: color-mix(in srgb, var(--sun) 14%, var(--danger) 7%); }
+.p2d-room.is-selected {
+  stroke: var(--primary);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-room-name,
+.p2d-room-area {
+  text-anchor: middle;
+  fill: var(--ink-2);
+  stroke: var(--surface);
+  paint-order: stroke;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+.p2d-room-name {
+  font-weight: 800;
+}
+.p2d-room-area {
+  font-weight: 700;
+  fill: var(--ink-3);
+}
+
+/* paredes */
+.p2d-wall {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0.4;
+  stroke-linejoin: miter;
+}
+.p2d-sel-poly {
+  fill: color-mix(in srgb, var(--primary) 30%, transparent);
+  stroke: var(--primary);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.p2d-handle {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-handle.is-rot {
+  fill: var(--primary);
+  stroke: var(--surface);
+}
+.p2d-rot-stem {
+  stroke: var(--primary);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* huecos */
+.p2d-opening .p2d-line {
+  stroke: var(--ink);
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+.p2d-opening .p2d-line-thick {
+  stroke-width: 2.4px;
+}
+.p2d-opening .p2d-dash {
+  stroke-dasharray: 4 3;
+  stroke: var(--ink-3);
+}
+.p2d-glass {
+  fill: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  stroke: none;
+}
+.p2d-door-leaf {
+  stroke: var(--ink);
+  stroke-linecap: butt;
+}
+.p2d-door-arc {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 5 3;
+}
+.p2d-opening.is-ghost {
+  opacity: 0.7;
+}
+.p2d-opening.is-ghost .p2d-line,
+.p2d-opening.is-ghost .p2d-door-leaf {
+  stroke: var(--primary);
+}
+.p2d-opening.is-invalid .p2d-line,
+.p2d-opening.is-invalid .p2d-door-leaf {
+  stroke: var(--danger);
+}
+.p2d-opening.is-invalid .p2d-glass {
+  fill: var(--danger-soft);
+}
+.p2d-sel-rect {
+  fill: color-mix(in srgb, var(--primary) 14%, transparent);
+  stroke: var(--primary);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 5 3;
+}
+
+/* objetos */
+.p2d-item-body {
+  fill: color-mix(in srgb, var(--c, var(--ink-3)) 26%, var(--surface));
+  stroke: color-mix(in srgb, var(--c, var(--ink-3)) 62%, var(--ink));
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-item[data-mount='wall'] .p2d-item-body,
+/* sofá cama abierto: zona que ocupa el colchón delante del sofá */
+.p2d-item-open {
+  fill: color-mix(in srgb, var(--c, var(--ink-3)) 10%, var(--surface));
+  stroke: color-mix(in srgb, var(--c, var(--ink-3)) 62%, var(--ink));
+  stroke-width: 1.4px;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-item.is-hit .p2d-item-open {
+  stroke: var(--danger);
+}
+.p2d-item[data-mount='ceiling'] .p2d-item-body {
+  stroke-dasharray: 5 3;
+}
+.p2d-item.is-rug .p2d-item-body {
+  fill: color-mix(in srgb, var(--c, var(--ink-3)) 14%, var(--surface));
+}
+.p2d-item-front {
+  stroke: color-mix(in srgb, var(--c, var(--ink-3)) 55%, var(--ink));
+  stroke-width: 3.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.p2d-item-arrow {
+  fill: color-mix(in srgb, var(--c, var(--ink-3)) 55%, var(--ink));
+  opacity: 0.8;
+}
+.p2d-item-name {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 800;
+  fill: var(--ink);
+  stroke: color-mix(in srgb, var(--surface) 85%, transparent);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.p2d-item.is-hit .p2d-item-body {
+  fill: color-mix(in srgb, var(--danger) 30%, var(--surface));
+  stroke: var(--danger);
+  stroke-width: 2px;
+}
+.p2d-item.is-hit .p2d-item-front,
+.p2d-item.is-hit .p2d-item-arrow {
+  stroke: var(--danger);
+  fill: var(--danger);
+}
+.p2d-item.is-hit .p2d-item-arrow {
+  stroke: none;
+}
+.p2d-item.is-ghost {
+  opacity: 0.65;
+}
+.p2d-item.is-ghost.is-hit .p2d-item-body {
+  fill: color-mix(in srgb, var(--danger) 30%, var(--surface));
+}
+
+/* cotas */
+.p2d-dim-line,
+.p2d-dim-ext {
+  stroke: var(--ink-2);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-dim-ext {
+  stroke: var(--ink-3);
+  stroke-dasharray: 3 3;
+}
+.p2d-dim-text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 800;
+  fill: var(--ink-2);
+  stroke: var(--surface);
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.p2d-dim.is-accent .p2d-dim-line {
+  stroke: var(--primary);
+  stroke-width: 1.4px;
+}
+.p2d-dim.is-accent .p2d-dim-ext {
+  stroke: var(--primary);
+}
+.p2d-dim.is-accent .p2d-dim-text {
+  fill: var(--primary-ink-soft);
+}
+.p2d-dim-hit {
+  pointer-events: all;
+  cursor: text;
+}
+.p2d-dim-hit:hover .p2d-dim-text {
+  fill: var(--primary);
+}
+
+/* vista previa y guías */
+.p2d-ghost-wall {
+  fill: color-mix(in srgb, var(--primary) 45%, transparent);
+  stroke: var(--primary);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-guide {
+  stroke: var(--accent-deep);
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.8;
+}
+.p2d-snap {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.p2d-snap.is-end {
+  fill: var(--accent);
+  stroke: var(--accent-deep);
+}
+.p2d-snap.is-wall {
+  fill: var(--sun);
+  stroke: var(--ink);
+  stroke-width: 1.2px;
+}
+.p2d-measure-dot {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* controles HTML */
+.p2d-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--line);
+}
+.p2d-zoom {
+  min-width: 46px;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.p2d-scale {
+  position: absolute;
+  left: 14px;
+  bottom: 16px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.p2d-scale-bar {
+  height: 7px;
+  border: 2px solid var(--ink-2);
+  border-top: 0;
+}
+.p2d-north {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(31, 84, 160, 0.18));
+}
+.p2d-hintbar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  max-width: min(640px, calc(100% - 340px));
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2d-hintbar.hint {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.p2d-dim-input {
+  position: absolute;
+  width: 92px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  box-shadow: var(--shadow-2);
+  z-index: 3;
+}

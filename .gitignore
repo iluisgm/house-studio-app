@@ -1,0 +1,19 @@
+# Dependencias y compilados
+node_modules/
+dist/
+dist-ssr/
+
+# Claves y datos locales
+.env
+.env.*
+*.local
+app/data/
+
+# Sistema / editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.log

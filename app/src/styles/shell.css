@@ -1,0 +1,48 @@
+/* Layout del shell (propiedad del orquestador). */
+.app {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  padding: 10px;
+  gap: 10px;
+  background: linear-gradient(180deg, var(--bg-canvas-top), var(--bg-canvas-bottom));
+}
+.app-main {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+}
+.viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.viewport-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.side {
+  width: 292px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.side-right {
+  width: 280px;
+}
+.assistant-drawer {
+  width: 380px;
+  flex: none;
+  min-height: 0;
+  overflow: hidden;
+}

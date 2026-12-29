@@ -1,0 +1,19 @@
+import type { CatalogItem } from '../../core/types'
+
+/** Catálogo: categoría "kitchen". Medidas en cm (ancho x fondo x alto). */
+export const kitchen: CatalogItem[] = [
+  { id: 'kitchen_counter_40', name: 'Mueble bajo 40 cm', category: 'kitchen', kind: 'kitchenCounter', width: 40, depth: 60, height: 90, color: '#f4f4f2', accent: '#8a8f98', mount: 'floor', approx: true, tags: ['mueble bajo', 'cocina', 'gabinete'], params: { doors: 1 } },
+  { id: 'kitchen_counter_60', name: 'Mueble bajo 60 cm', category: 'kitchen', kind: 'kitchenCounter', width: 60, depth: 60, height: 90, color: '#f4f4f2', accent: '#8a8f98', mount: 'floor', approx: true, tags: ['mueble bajo', 'cocina', 'gabinete'], params: { doors: 2 } },
+  { id: 'kitchen_counter_80', name: 'Mueble bajo 80 cm', category: 'kitchen', kind: 'kitchenCounter', width: 80, depth: 60, height: 90, color: '#c8a97e', accent: '#8a8f98', mount: 'floor', approx: true, tags: ['mueble bajo', 'cocina', 'gabinete'], params: { doors: 2, drawers: 1 } },
+  { id: 'kitchen_counter_100', name: 'Mueble bajo 100 cm', category: 'kitchen', kind: 'kitchenCounter', width: 100, depth: 60, height: 90, color: '#c8a97e', accent: '#8a8f98', mount: 'floor', approx: true, tags: ['mueble bajo', 'cocina', 'gabinete'], params: { doors: 3 } },
+  { id: 'kitchen_counter_120', name: 'Mueble bajo 120 cm', category: 'kitchen', kind: 'kitchenCounter', width: 120, depth: 60, height: 90, color: '#f4f4f2', accent: '#8a8f98', mount: 'floor', approx: true, tags: ['mueble bajo', 'cocina', 'gabinete'], params: { doors: 4 } },
+  { id: 'kitchen_sink', name: 'Fregadero 80 cm', category: 'kitchen', kind: 'kitchenSink', width: 80, depth: 60, height: 90, color: '#b9bec5', accent: '#8a8f98', mount: 'floor', approx: true, tags: ['fregadero', 'cocina', 'lavaplatos'], params: { doors: 2 } },
+  { id: 'kitchen_island', name: 'Isla de cocina 180 cm', category: 'kitchen', kind: 'kitchenCounter', width: 180, depth: 90, height: 90, color: '#4a2e22', accent: '#f4f4f2', mount: 'floor', approx: true, tags: ['isla', 'cocina', 'barra'], params: { doors: 4, drawers: 2 } },
+  { id: 'kitchen_wall_cab_40', name: 'Gabinete de pared 40 cm', category: 'kitchen', kind: 'wallCabinet', width: 40, depth: 35, height: 70, color: '#f4f4f2', mount: 'wall', elevation: 145, approx: true, tags: ['gabinete', 'pared', 'cocina'], params: { doors: 1 } },
+  { id: 'kitchen_wall_cab_60', name: 'Gabinete de pared 60 cm', category: 'kitchen', kind: 'wallCabinet', width: 60, depth: 35, height: 70, color: '#f4f4f2', mount: 'wall', elevation: 145, approx: true, tags: ['gabinete', 'pared', 'cocina'], params: { doors: 2 } },
+  { id: 'kitchen_wall_cab_80', name: 'Gabinete de pared 80 cm', category: 'kitchen', kind: 'wallCabinet', width: 80, depth: 35, height: 70, color: '#c8a97e', mount: 'wall', elevation: 145, approx: true, tags: ['gabinete', 'pared', 'cocina'], params: { doors: 2 } },
+  { id: 'kitchen_wall_cab_120', name: 'Gabinete de pared 120 cm', category: 'kitchen', kind: 'wallCabinet', width: 120, depth: 35, height: 70, color: '#f4f4f2', mount: 'wall', elevation: 145, approx: true, tags: ['gabinete', 'pared', 'cocina'], params: { doors: 2 } },
+  { id: 'kitchen_pantry', name: 'Alacena 60 cm', category: 'kitchen', kind: 'cabinet', width: 60, depth: 58, height: 210, color: '#f4f4f2', mount: 'floor', approx: true, tags: ['alacena', 'despensa', 'cocina'], params: { doors: 2 } },
+  { id: 'kitchen_cart', name: 'Carrito de cocina 80 cm', category: 'kitchen', kind: 'box', width: 80, depth: 45, height: 90, color: '#b9bec5', accent: '#c8a97e', mount: 'floor', approx: true, tags: ['carrito', 'cocina', 'auxiliar'], params: { style: 'cart' } },
+  { id: 'kitchen_stool', name: 'Taburete de cocina 40 cm', category: 'kitchen', kind: 'stool', width: 40, depth: 40, height: 65, color: '#c8a97e', mount: 'floor', approx: true, tags: ['taburete', 'cocina', 'barra'] },
+]
