@@ -20,8 +20,8 @@ export interface AiConfig {
   model: string
 }
 
-const dir = () => (process.env.HOUSE_STUDIO_CONFIG_DIR ?? '').trim() || path.join(os.homedir(), '.house-studio')
-export const configFile = () => path.join(dir(), 'ai.json')
+export const configDir = () => (process.env.HOUSE_STUDIO_CONFIG_DIR ?? '').trim() || path.join(os.homedir(), '.house-studio')
+export const configFile = () => path.join(configDir(), 'ai.json')
 
 export async function readConfig(): Promise<AiConfig | null> {
   try {
@@ -43,7 +43,7 @@ export async function readConfig(): Promise<AiConfig | null> {
 }
 
 export async function writeConfig(c: AiConfig): Promise<void> {
-  await fs.mkdir(dir(), { recursive: true, mode: 0o700 })
+  await fs.mkdir(configDir(), { recursive: true, mode: 0o700 })
   const tmp = `${configFile()}.${process.pid}.tmp`
   await fs.writeFile(tmp, JSON.stringify(c, null, 2), { encoding: 'utf8', mode: 0o600 })
   await fs.rename(tmp, configFile())

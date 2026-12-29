@@ -1,6 +1,7 @@
 import { Link2, LoaderCircle, MessageSquarePlus, PanelRight, Paperclip, PictureInPicture2, Plug, SendHorizontal, Sparkles, Square, X } from 'lucide-react'
 import type { ClipboardEvent, DragEvent, KeyboardEvent, ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
+import ConnectCard from '../mcp/ConnectCard'
 import { useProject } from '../store/useProject'
 import { useUI } from '../store/useUI'
 import './ai.css'
@@ -113,6 +114,7 @@ export default function AssistantPanel({ popout = false }: { popout?: boolean })
   const [dragging, setDragging] = useState(false)
   const [popupBlocked, setPopupBlocked] = useState(false)
   const [providerOpen, setProviderOpen] = useState(false)
+  const [keyFormOpen, setKeyFormOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const textRef = useRef<HTMLTextAreaElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
@@ -127,6 +129,8 @@ export default function AssistantPanel({ popout = false }: { popout?: boolean })
   }, [messages, drafts.length])
 
   const configured = status?.configured === true
+  // Sin proveedor con clave no hay chat aquí dentro: el panel sólo enseña cómo conectar una IA.
+  const noChat = status !== null && !status.provider
   const contextLabel = mode === 'closet' ? `Closet: ${closetName ?? 'sin closet'}` : 'Casa'
   const suggestions = mode === 'closet' ? CLOSET_SUGGESTIONS : HOUSE_SUGGESTIONS
   const canSend = configured && !busy && !attachBusy && (text.trim().length > 0 || drafts.length > 0)
@@ -224,10 +228,10 @@ export default function AssistantPanel({ popout = false }: { popout?: boolean })
           </button>
           <button
             className={`icon-btn${providerOpen ? ' active' : ''}`}
-            title="Conectar tu proveedor de IA"
-            aria-label="Conectar tu proveedor de IA"
+            title="Conectar tu IA"
+            aria-label="Conectar tu IA"
             onClick={() => setProviderOpen((v) => !v)}
-            disabled={!status || busy}
+            disabled={!status || noChat || busy}
           >
             <Plug size={18} />
           </button>
@@ -283,9 +287,20 @@ export default function AssistantPanel({ popout = false }: { popout?: boolean })
           </div>
         )}
 
-        {status && (!status.provider || providerOpen) && <ProviderCard status={status} onDone={() => setProviderOpen(false)} />}
+        {status && (noChat || providerOpen) && (
+          <>
+            <ConnectCard />
+            {status.provider || keyFormOpen ? (
+              <ProviderCard status={status} onDone={() => setProviderOpen(false)} />
+            ) : (
+              <button className="btn btn-sm mcp-more" onClick={() => setKeyFormOpen(true)}>
+                Prefiero chatear aquí dentro con una clave de API
+              </button>
+            )}
+          </>
+        )}
 
-        {messages.length === 0 && (
+        {messages.length === 0 && !noChat && (
           <div className="ai-welcome pop-in">
             <p className="ai-welcome-title">¿En qué te ayudo con {mode === 'closet' ? 'tu closet' : 'tu casa'}?</p>
             <p className="hint">
@@ -314,7 +329,7 @@ export default function AssistantPanel({ popout = false }: { popout?: boolean })
         <div ref={endRef} />
       </div>
 
-      <footer className="ai-composer">
+      {!noChat && <footer className="ai-composer">
         {drafts.length > 0 && (
           <p className="ai-thumbs-count">
             {drafts.length} de {MAX_ATTACHMENTS} imágenes
@@ -416,7 +431,7 @@ export default function AssistantPanel({ popout = false }: { popout?: boolean })
           )}
         </div>
         <p className="hint ai-foot">Las propuestas no cambian nada hasta que pulses Aplicar. Ctrl+Z deshace lo aplicado.</p>
-      </footer>
+      </footer>}
 
       {dragging && <div className="ai-drop">Suelta las imágenes para adjuntarlas</div>}
     </div>

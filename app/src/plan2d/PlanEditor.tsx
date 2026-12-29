@@ -25,6 +25,7 @@ import {
   wallNormal,
 } from '../core/units'
 import { beginGesture, endGesture, useProject } from '../store/useProject'
+import { useScene3D } from '../scene/sceneStore'
 import { useUI } from '../store/useUI'
 import {
   boundsOf,
@@ -161,6 +162,16 @@ export default function PlanEditor() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.w, size.h])
+
+  // reencuadre pedido desde fuera (una IA conectada creó habitaciones)
+  const fitNonce = useScene3D((s) => s.fitNonce)
+  const lastFit = useRef(fitNonce)
+  useEffect(() => {
+    if (lastFit.current === fitNonce) return
+    lastFit.current = fitNonce
+    fit()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitNonce])
 
   // colisiones
   useEffect(() => {

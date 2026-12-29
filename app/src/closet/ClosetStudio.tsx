@@ -10,6 +10,7 @@ import ClosetElevation from './ClosetElevation'
 import ClosetLeftPanel, { setActiveCloset } from './ClosetLeftPanel'
 import '../scene/lighting/softShadows'
 import StudioEnvironment from '../scene/lighting/StudioEnvironment'
+import { CaptureProbe } from '../scene/capture'
 import PostFX from '../scene/post/PostFX'
 import ClosetModel3D from './ClosetModel3D'
 import ClosetRightPanel from './ClosetRightPanel'
@@ -175,6 +176,7 @@ function Closet3DView({
       <Canvas shadows="percentage" dpr={[1, 2]} gl={{ toneMapping: NeutralToneMapping, toneMappingExposure: 1 }} camera={{ position: [target[0] + camDist * 0.35, target[1] + camDist * 0.18, D + camDist], fov: 38, near: 0.05, far: 60 }}>
         <StudioEnvironment intensity={0.62} backdrop />
         <PostFX indoor />
+        <CaptureProbe />
         <hemisphereLight args={['#ffffff', '#d9cfbd', 0.35]} />
         <directionalLight
           castShadow

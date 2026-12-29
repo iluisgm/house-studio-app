@@ -55,7 +55,7 @@ export default function ProviderCard({ status, onDone }: { status: StatusRespons
   return (
     <form ref={formRef} className="ai-card ai-provider pop-in" onSubmit={submit}>
       <div className="ai-card-title">
-        <Plug size={16} /> Conecta tu proveedor de IA
+        <Plug size={16} /> Chat dentro de la app, con clave de API
       </div>
       <div>
         <label className="label" htmlFor="ai-provider">

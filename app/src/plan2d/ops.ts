@@ -5,7 +5,7 @@ import { NODE_TOL } from './geom'
 import { useProject } from '../store/useProject'
 
 /** Mantiene los huecos dentro de sus paredes tras cambiar su longitud. */
-function clampOpenings(p: Project, wallIds: Set<Id>) {
+export function clampOpenings(p: Project, wallIds: Set<Id>) {
   for (const id of wallIds) {
     const w = p.house.walls.find((x) => x.id === id)
     if (!w) continue

@@ -7,6 +7,7 @@ import { useProject } from '../store/useProject'
 import { useUI } from '../store/useUI'
 import CameraRig from './cameras/CameraRig'
 import WalkHud from './cameras/WalkHud'
+import { CaptureProbe } from './capture'
 import Compass from './compass/Compass'
 import HeadingProbe from './compass/HeadingProbe'
 import WallLabels from './compass/WallLabels'
@@ -131,6 +132,7 @@ export default function Scene3D() {
         <CameraRig bounds={bounds} rooms={rooms} walls={house.walls} openings={house.openings} items={house.items} />
         <HeadingProbe />
         <PostFX />
+        <CaptureProbe />
         {/* si el equipo va justo (otro programa pesado abierto) baja la resolución del dibujo y la recupera después */}
         <PerformanceMonitor factor={1} step={0.25} bounds={() => [36, 54]} onChange={({ factor }) => setScale(0.6 + 0.4 * factor)} />
         {showWallLabels && cameraMode !== 'walk' && <WallLabels rooms={rooms} walls={house.walls} occlude={cameraMode === 'orbit' && wallView !== 'low'} />}

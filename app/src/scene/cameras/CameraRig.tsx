@@ -6,6 +6,7 @@ import { pointInPolygon } from '../../core/geometry/collision'
 import type { Opening, PlacedItem, Room, Wall } from '../../core/types'
 import { CM } from '../../core/units'
 import { useUI } from '../../store/useUI'
+import { isSettling } from '../capture'
 import { useScene3D } from '../sceneStore'
 import { lastWalk } from './walkShared'
 import WalkControls, { type WalkStart } from './WalkControls'
@@ -212,7 +213,7 @@ function OrbitRig({ mode, bounds }: { mode: 'orbit' | 'top'; bounds: Bounds }) {
   useFrame((_, dt) => {
     const a = anim.current
     if (!a || !controls) return
-    a.t = Math.min(1, a.t + Math.min(dt, 0.05) / ANIM_S)
+    a.t = isSettling() ? 1 : Math.min(1, a.t + Math.min(dt, 0.05) / ANIM_S)
     const k = ease(a.t)
     camera.position.lerpVectors(a.fromPos, a.toPos, k)
     controls.target.lerpVectors(a.fromTarget, a.toTarget, k)
