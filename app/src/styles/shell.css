@@ -3,6 +3,8 @@
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
+  /* sin minmax(0) el lienzo 3D impide que la columna se encoja al abrir el asistente */
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   padding: 10px;
   gap: 10px;
