@@ -1,6 +1,7 @@
 // Prueba la conexión MCP de punta a punta: una IA simulada llama por HTTP y una pestaña simulada ejecuta con el código real de la app.
 import assert from 'node:assert/strict'
 import { mkdtemp, rm } from 'node:fs/promises'
+import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { after, before, beforeEach, test } from 'node:test'
@@ -101,6 +102,28 @@ test('sin clave, con otra clave o desde otra página no se entra', async () => {
   assert.equal((await fetch(`${api}/.well-known/oauth-protected-resource`)).status, 404)
 })
 
+test('un dominio ajeno que apunte a este equipo no consigue la clave ni entra', async () => {
+  const port = new URL(api).port
+  // fetch no deja cambiar Host
+  const ask = (p, host, body = {}) =>
+    new Promise((resolve, reject) => {
+      const headers = { Host: host, Origin: `http://${host}`, 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Authorization: `Bearer ${key}` }
+      const req = http.request({ host: '127.0.0.1', port, path: p, method: 'POST', headers }, (res) => {
+        let text = ''
+        res.on('data', (c) => (text += c))
+        res.on('end', () => resolve({ status: res.statusCode, text }))
+      })
+      req.on('error', reject)
+      req.end(JSON.stringify(body))
+    })
+  assert.equal((await ask('/api/mcp/key', `127.0.0.1:${port}`)).status, 200) // la petición de control sí funciona
+  for (const p of ['/api/mcp/key', '/api/mcp/new-key', '/mcp']) {
+    const res = await ask(p, `malo.example:${port}`, { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })
+    assert.equal(res.status, 403, p)
+    assert.ok(!res.text.includes(key), p)
+  }
+})
+
 test('se presenta, lista las herramientas y dice cuáles sólo leen', async () => {
   const init = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'ia-de-prueba', version: '1' } })
   assert.equal(init.status, 200)
@@ -155,6 +178,8 @@ test('reiniciar el servidor no obliga a la IA a volver a conectarse', async () =
   await start()
   tab = await openTab('pestana-1', Date.now())
   assert.ok((await call('get_project')).rooms.length)
+  // y el panel sabe que hay una IA trabajando aunque no haya vuelto a presentarse
+  assert.ok((await post('/api/mcp/enabled', { enabled: true })).body.client)
 })
 
 /* ------------------------------------------------------------ diseño */
